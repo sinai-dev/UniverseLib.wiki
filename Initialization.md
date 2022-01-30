@@ -14,7 +14,7 @@ If you are not using any UI features, in most cases you can call the method with
 UniverseLib.Universe.Init();
 ```
 
-If you are using UI features or you require a finer degree of control over the startup process, use the full overload. The [`UniverseLibConfig`](UniverseLibConfig) takes non-null values from the config and applies them to the [`ConfigManager`](ConfigManager) class.
+If you are using UI features or you require a finer degree of control over the startup process, use the full overload. The [`UniverseLibConfig`](Config#UniverseLibConfig) takes non-null values from the config and applies them to the [`ConfigManager`](Config#ConfigManager) class.
 
 ```csharp
 static void MyModEntryPoint()
