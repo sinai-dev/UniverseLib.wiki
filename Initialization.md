@@ -17,7 +17,7 @@ UniverseLib.Universe.Init();
 If you are using UI features or you require a finer degree of control over the startup process, use the full overload. The [`UniverseLibConfig`](Config#UniverseLibConfig) takes non-null values from the config and applies them to the [`ConfigManager`](Config#ConfigManager) class.
 
 ```csharp
-static void MyModEntryPoint()
+void MyModEntryPoint()
 {
     float startupDelay = 1f;
     UniverseLib.Config.UniverseLibConfig config = new()
@@ -30,12 +30,12 @@ static void MyModEntryPoint()
     UniverseLib.Universe.Init(startupDelay, OnInitialized, LogHandler, config);
 }
 
-static void OnInitialized() 
+void OnInitialized() 
 {
     // ...
 }
 
-static void LogHandler(string message, LogType type) 
+void LogHandler(string message, LogType type) 
 {
     // ...
 }
