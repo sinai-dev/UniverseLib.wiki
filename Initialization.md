@@ -22,9 +22,9 @@ static void MyModEntryPoint()
     float startupDelay = 1f;
     UniverseLib.Config.UniverseLibConfig config = new()
     {
-        Disable_EventSystem_Override = false,
-        Force_Unlock_Mouse = true,
-        Unhollowed_Modules_Folder = System.IO.Path.Combine("Some", "Path", "To", "Modules")
+        Disable_EventSystem_Override = false, // or null
+        Force_Unlock_Mouse = true, // or null
+        Unhollowed_Modules_Folder = System.IO.Path.Combine("Some", "Path", "To", "Modules") // or null
     };
 
     UniverseLib.Universe.Init(startupDelay, OnInitialized, LogHandler, config);
