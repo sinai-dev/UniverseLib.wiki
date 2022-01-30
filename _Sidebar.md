@@ -4,5 +4,5 @@
 * [RuntimeHelper](RuntimeHelper)
 * [InputManager](InputManager)
 * [ReflectionUtility](ReflectionUtility)
-* [User Interface (UI)](User_Interface_(UI))
+* [User Interface (UI)](User-Interface-(UI))
 * [Utility](Utility)
