@@ -16,3 +16,6 @@ UniverseLib has two release files: `UniverseLib.IL2CPP.dll` which targets .NET 4
 * Add the NuGet package, then remove the reference to UniverseLib if it was automatically added by your IDE to the project.
 * Add the references in conditional `PropertyGroup`s so that each project targets the correct DLL. For an example project, see [BepInExConfigManager](https://github.com/sinai-dev/BepInExConfigManager) or [MelonPreferencesManager](https://github.com/sinai-dev/MelonPreferencesManager).
 * When updating the UniverseLib package, take consideration to your `.csproj` file and make sure it is pointing to the correct versions and files, as your IDE may incorrectly change it on updates.
+
+## Next
+See [Basic usage](Basic usage).
