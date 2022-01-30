@@ -1,2 +1,2 @@
-* [Quickstart](Quickstart)
-* [Basic usage](Basic usage)
+* [Home / Quickstart](Home)
+* [Basic usage](Basic_usage)
