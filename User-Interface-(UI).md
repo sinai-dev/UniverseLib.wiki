@@ -9,7 +9,7 @@ The [`UniverseLib.UI.UniversalUI`](https://github.com/sinai-dev/UniverseLib/blob
 To create a `UIBase`, use `UniversalUI.RegisterUI`. The simplest implementation would look like this:
 
 ```csharp
-static UIBase UiBase { get; set; }
+static UIBase UiBase { get; private set; }
 
 void Universe_OnInitialized()
 {
