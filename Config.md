@@ -11,3 +11,12 @@ All values in this class are **nullable**, and any null values will be ignored b
 The `UniverseLib.Config.ConfigManager` class is where the config is actually implemented, UniverseLib uses the properties in this class to determine the relevant features at runtime.
 
 The properties can be set directly by anything. You may wish to implement these settings in your own mod and update the relevant `ConfigManager` values when your settings are changed or loaded from file.
+
+**`Disable_EventSystem_Override`**
+* If true, disables UniverseLib from overriding the EventSystem from the game when a UniversalUI is in use.
+
+**`Force_Unlock_Mouse`**
+* If true, attempts to force-unlock the mouse (<see cref="UnityEngine.Cursor"/>) when a UniversalUI is in use.
+
+**`Unhollowed_Modules_Folder`**
+* For IL2CPP games, this should be the full path to a folder containing the Unhollowed assemblies. This property is only used during the intial startup process.
