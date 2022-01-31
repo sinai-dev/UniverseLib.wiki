@@ -1,4 +1,4 @@
-The `UniverseLib.RuntimeHelper` class contains helpers for normalizing some of the differences between Mono and IL2CPP, particularly in regards to Unity API.
+The [`UniverseLib.RuntimeHelper`](https://github.com/sinai-dev/UniverseLib/blob/main/src/RuntimeHelper.cs) class contains helpers for normalizing some of the differences between Mono and IL2CPP, particularly in regards to Unity API.
 
 Currently, the class mainly contains some helpers for UnityExplorer for things like using `Coroutine`s, `Resources.FindObjectsOfTypeAll`, `scene.GetRootGameObjects`, and other Unity API functions.
 
