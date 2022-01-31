@@ -128,7 +128,7 @@ public class MyPoolableObject : IPooledObject
     public GameObject UIRoot { get; set; }
 
     // Used by ScrollPool. Not necessary if your object is not an ICell.
-    public float DefaultHeight => throw new System.NotImplementedException();
+    public float DefaultHeight => -1;
 
     public GameObject CreateContent(GameObject parent)
     {
