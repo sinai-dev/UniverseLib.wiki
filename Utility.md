@@ -34,4 +34,4 @@ The main methods you will use are:
 
 ## ArgumentUtility
 
-Small class for helping with some common argument operations (ie, `Array.Empty`, etc).
+[`ArgumentUtility`](https://github.com/sinai-dev/UniverseLib/blob/main/src/Utility/ArgumentUtility.cs) is a small class for helping with some common argument operations (ie, `Array.Empty`, etc).
