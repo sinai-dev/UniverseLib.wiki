@@ -101,6 +101,11 @@ public class MyCellHandler : ICellPoolDataSource<MyCell>
     // Implement interface members...
 }
 ```
+### AutoSliderScrollbar
+
+[`AutoSliderScrollbar`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/Widgets/AutoSliderScrollbar.cs) is a simple helper class for a more robust `Scrollbar`. It takes a Slider-Scrollbar created with `UIFactory.CreateSliderScrollbar` and automates the functionality behind it.
+
+Generally you will only use this class when it is returned to you via functions like `UIFactory.CreateScrollView`, or `UIFactory.CreateScrollInputField`. For examples of how to set up an AutoSliderScrollbar, see the [`UIFactory`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/UIFactory.cs) source.
 
 ### InputFieldScroller
 
@@ -110,17 +115,11 @@ Generally you will only use this class when returned via `UIFactory.CreateScroll
 
 It has an `OnScroll` event you can subscribe to if you wish.
 
-### AutoSliderScrollbar
-
-[`AutoSliderScrollbar`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/Widgets/AutoSliderScrollbar.cs) is a simple helper class for a more robust `Scrollbar`. It takes a Slider-Scrollbar created with `UIFactory.CreateSliderScrollbar` and automates the functionality behind it.
-
-Generally you will only use this class when it is returned to you via functions like `UIFactory.CreateScrollView`, or `UIFactory.CreateScrollInputField`. For examples of how to set up an AutoSliderScrollbar, see the [`UIFactory`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/UIFactory.cs) source.
-
 ## Object Pooling
 
 UniverseLib has a complete object-pooling implementation which you can use if you wish, in [`UniverseLib.UI.ObjectPool.Pool`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/ObjectPool/Pool.cs).
 
-The `Pool<T>` class creates and manages an object pool for any `IPoolableObject` implementation.
+The `Pool<T>` class creates and manages an object pool for any `IPooledObject` implementation.
 
 ```csharp
 public class MyPoolableObject : IPooledObject
