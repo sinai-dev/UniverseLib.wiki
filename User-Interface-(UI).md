@@ -4,7 +4,7 @@ It is recommended that you are somewhat familiar with Unity UI before using Univ
 
 ## UniversalUI
 
-The [`UniverseLib.UI.UniversalUI`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/UniversalUI.cs) class handles all [`UIBase`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/UIBase.cs) instances. Using the UIBase system is required if you wish to make use of UniverseLib's UI Input support.
+The [`UniverseLib.UI.UniversalUI`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/UniversalUI.cs) class handles all [`UIBase`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/UIBase.cs) instances. Using the `UIBase` system is required if you wish to make use of UniverseLib's UI Input support.
 
 To create a `UIBase`, use `UniversalUI.RegisterUI`. The simplest implementation would look like this:
 
