@@ -12,6 +12,8 @@ The `UniverseLib.Config.ConfigManager` class is where the config is actually imp
 
 The properties can be set directly by anything. You may wish to implement these settings in your own mod and update the relevant `ConfigManager` values when your settings are changed or loaded from file.
 
+### Configs
+
 **`Disable_EventSystem_Override`**
 * If true, disables UniverseLib from overriding the EventSystem from the game when a UniversalUI is in use.
 
