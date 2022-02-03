@@ -88,13 +88,14 @@ public class MyCell : ICell
 public class MyCellHandler : ICellPoolDataSource<MyCell>
 {
     GameObject myPanel;
+    GameObject panelContent;
     ScrollPool<MyCell> ScrollPool;
 
     void ConstructUI()
     {
-        myPanel = UIFactory.CreatePanel("MyPanel", UiBase.RootObject, Color.black);
+        myPanel = UIFactory.CreatePanel("MyPanel", UiBase.RootObject, out panelContent, Color.black);
 
-        ScrollPool = UIFactory.CreateScrollPool<MyCell>(myPanel, "MyScrollPool", out GameObject scrollRoot, out GameObject scrollContent, Color.blue);
+        ScrollPool = UIFactory.CreateScrollPool<MyCell>(panelContent, "MyScrollPool", out GameObject scrollRoot, out GameObject scrollContent, Color.blue);
         ScrollPool.Initialize(this);
     }
 
