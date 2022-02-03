@@ -52,14 +52,14 @@ static GameObject myPanel;
 static Text myLabel;
 static void ConstructUI()
 {
-    myPanel = UIFactory.CreatePanel("MyPanel", UiBase.RootObject, Color.green);
+    myPanel = UIFactory.CreatePanel("MyPanel", UiBase.RootObject, out GameObject content, Color.green);
     // The default size of a panel is full screen. You probably want it to be a bit smaller.
     var panelRect = myPanel.GetComponent<RectTransform>();
     panelRect.anchorMin = new(0.25f, 0.25f);
     panelRect.anchorMax = new(0.75f, 0.75f);
 
-    // UI elements can now be created onto your panel.
-    myLabel = UIFactory.CreateLabel(myPanel, "MyLabel", "Default Text", TextAnchor.MiddleLeft, Color.white, true, 14);
+    // UI elements can now be created onto your panel content
+    myLabel = UIFactory.CreateLabel(content, "MyLabel", "Default Text", TextAnchor.MiddleLeft, Color.white, true, 14);
     // etc...
 }
 ```
