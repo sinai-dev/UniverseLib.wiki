@@ -1,22 +1,59 @@
 ## Using the NuGet package
-To use UniverseLib, add the [NuGet Package](https://www.nuget.org/packages/UniverseLib) to your project.
+To use UniverseLib, add the NuGet Package(s) to your project.
 
-UniverseLib has two release files: `UniverseLib.IL2CPP.dll` which targets .NET 4.7.2, and `UniverseLib.Mono.dll` which targets .NET 3.5. These files are both included in the same NuGet package.
+UniverseLib has two NuGet packages: 
+* [UniverseLib.Mono](https://www.nuget.org/packages/UniverseLib.Mono) for Mono builds
+* [UniverseLib.IL2CPP](https://www.nuget.org/packages/UniverseLib.IL2CPP) for IL2CPP builds
 
-### IL2CPP-only projects:
-* Your project should target .NET 4.7.2 or greater, simply add a reference to the NuGet package.
+If your mod only targets either IL2CPP or Mono (but not both), simply add a reference to the relevant NuGet package, the rest of this article is not applicable to you.
 
-### Mono-only projects using .NET <4.7.2
-* If your project targets any .NET version **less than** 4.7.2, simply add a reference to the NuGet package. Universal Mono mods should aim at targeting .NET 3.5 for maximum compatibility with all Unity versions.
+## Universal Mono+IL2CPP projects
 
-### Mono-only projects using .NET 4.7.2 or newer
-* Add the UniverseLib NuGet package.
-* Change the `packages.config` entry for UniverseLib to use `targetFramework="net35"`.
-* Manually change the reference in your `.csproj` file to point to the `packages/UniverseLib.X.X.X/net35/UniverseLib.Mono.dll` file instead of the IL2CPP file. Take note of the `net35` folder in the path as well as the `.Mono.dll` ending.
-* When updating the UniverseLib package, take consideration to your `.csproj` file and make sure it is pointing to the correct version and file, as your IDE may incorrectly change it on updates or not change it at all.
+If you are building a mod which targets both Mono and IL2CPP, you will need separate build configurations for each target.
 
-### Mono+IL2CPP projects:
-* You will need two build configurations for your project, one for IL2CPP and one for Mono.
-* Add the NuGet package.
-* Edit your `.csproj` file and change the UniverseLib reference. You will need references in two separate conditional `PropertyGroup`s so that each configuration targets the correct DLL. For an example project, see [BepInExConfigManager](https://github.com/sinai-dev/BepInExConfigManager) or [MelonPreferencesManager](https://github.com/sinai-dev/MelonPreferencesManager).
-* When updating the UniverseLib package, take consideration to your `.csproj` file and make sure it is pointing to the correct versions and files, as your IDE may incorrectly change it on updates or not change it at all.
+### dotnet SDK projects (recommended)
+For dotnet SDK-style projects, simply put each `PackageReference` in conditional `ItemGroup`s. This example is assuming your build configurations are called `IL2CPP` and `Mono`, change that as needed.
+```xml
+<!-- IL2CPP NuGet -->
+<ItemGroup Condition="'$(Configuration)'=='IL2CPP'">
+    <PackageReference Include="UniverseLib.IL2CPP" Version="1.*" />
+</ItemGroup>
+<!-- Mono NuGet -->
+<ItemGroup Condition="'$(Configuration)'=='Mono'">
+    <PackageReference Include="UniverseLib.Mono" Version="1.*" />
+</ItemGroup>
+```
+
+### .NET Framework projects
+For .NET Framework projects, the same idea applies, but both packages must be referenced by your project in your `packages.config` file, or added through the NuGet package manager.
+
+You will need to manually manage the assembly references in your `csproj` file, and make sure it updates correctly whenever you bump the NuGet package version.
+
+* **IMPORTANT**: Make sure to change the `X.X.X`s in both files with the UniverseLib version you are using.
+
+**packages.config**
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<packages>
+  <package id="UniverseLib.Mono" version="X.X.X" targetFramework="net35" />
+  <package id="UniverseLib.IL2CPP" version="X.X.X" targetFramework="net472" />
+</packages>
+```
+
+**.csproj file**
+```xml
+<!-- IL2CPP References -->
+<ItemGroup Condition="'$(Configuration)'=='IL2CPP'">
+    <Reference Include="UniverseLib.IL2CPP">
+        <HintPath>packages\UniverseLib.IL2CPP.X.X.X\lib\net472\UniverseLib.IL2CPP.dll</HintPath>
+        <Private>True</Private>
+    </Reference>
+</ItemGroup>
+<!-- Mono References -->
+<ItemGroup Condition="'$(Configuration)'=='Mono'">
+    <Reference Include="UniverseLib.Mono">
+        <HintPath>packages\UniverseLib.Mono.X.X.X\lib\net35\UniverseLib.Mono.dll</HintPath>
+        <Private>True</Private>
+    </Reference>
+</ItemGroup>
+```
