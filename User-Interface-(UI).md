@@ -34,37 +34,58 @@ The [`UIBase`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/UIBase.
 * `bool Enabled` - use this to set your UI active or disabled. This calls `UniversalUI.SetUIActive(ID, value);`
 * `GameObject RootObject` - the root object of your UI. All UI objects should be added onto this or a child of this.
 * `Canvas Canvas` - the `Canvas` component on your `RootObject`.
+* `PanelManager Panels` - handles your `PanelBase` instances
+
+## PanelBase
+
+The [`PanelBase`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/Panels/PanelBase.cs) class can be inherited from to create dragable, resizable panels. These panels will also recognise panels created by other `UIBase`s, any will reorder themselves (along with the `UIBase`) when clicked on.
+
+```cs
+public class MyPanel : UniverseLib.UI.Panels.PanelBase
+{
+    public MyPanel(UIBase owner) : base(owner) { }
+
+    public override string Name => "My Panel";
+    public override int MinWidth => 100;
+    public override int MinHeight => 200;
+    public override Vector2 DefaultAnchorMin => new(0.25f, 0.25f);
+    public override Vector2 DefaultAnchorMax => new(0.75f, 0.75f);
+    public override bool CanDragAndResize => true;
+
+    protected override void ConstructPanelContent()
+    {
+        Text myText = UIFactory.CreateLabel(ContentRoot, "myText", "Hello world");
+        UIFactory.SetLayoutElement(myText.gameObject, minWidth: 200, minHeight: 25);
+    }
+
+    // override other methods as desired
+}
+```
+
+To create an instance of your panel class, simply call the constructor and UniverseLib will do the rest.
+```cs
+UIBase myUIBase = UniversalUI.RegisterUI("me.mymod", MyUpdateMethod);
+MyPanel myPanel = new(myUIBase);
+```
+
+Note: The `PanelBase` class was designed with the assumption that you will create a separate class for each panel instance, and not reuse the same class for multiple panels. However there is nothing stopping you from doing so if you want to implement it that way, it should work fine.
 
 ## UIFactory
 
 [`UIFactory`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/UIFactory.cs) contains methods for creating actual UI elements, and performing some common operations on them. It is loosely based on Unity's [`DefaultControls`](https://docs.unity3d.com/2019.1/Documentation/ScriptReference/UI.DefaultControls.html) class.
 
-The recommended general structure of your UI is like so:
-```
-|- UiBase.RootObject
-   |- Panel
-      |- Text / Image / etc (actual UI elements)
-```
+UIFactory can help you create:
+* Basic `*LayoutGroup` objects with an `Image` background
+* `Text`
+* `InputField` (wrapped in an `InputFieldRef`)
+* `Button` (wrapped in a `ButtonRef`)
+* `Toggle`
+* `Slider`
+* `Scrollbar`
+* `Dropdown`
+* Custom components and more
 
-Using UIFactory is as simple as this:
-```csharp
-static GameObject myPanel;
-static Text myLabel;
-static void ConstructUI()
-{
-    myPanel = UIFactory.CreatePanel("MyPanel", UiBase.RootObject, out GameObject content, Color.green);
-    // The default size of a panel is full screen. You probably want it to be a bit smaller.
-    var panelRect = myPanel.GetComponent<RectTransform>();
-    panelRect.anchorMin = new(0.25f, 0.25f);
-    panelRect.anchorMax = new(0.75f, 0.75f);
-
-    // UI elements can now be created onto your panel content
-    myLabel = UIFactory.CreateLabel(content, "MyLabel", "Default Text", TextAnchor.MiddleLeft, Color.white, true, 14);
-    // etc...
-}
-```
-
-## Helpers
+### Helpers
 
 UIFactory has some helpers for working with Unity UI elements, including:
 
