@@ -148,6 +148,17 @@ void OnTransformCellClicked(GameObject obj)
   // ...
 }
 ```
+```cs
+float timeOfLastTransformTreeUpdate;
+void Update()
+{
+    if (Time.realtimeSinceStartup - timeOfLastTransformTreeUpdate > 1f)
+    {
+        timeOfLastTransformTreeUpdate = Time.realtimeSinceStartup;
+        TransformTree.RefreshData(true, false, false, false);
+    }
+}
+```
 
 ### AutoSliderScrollbar
 
