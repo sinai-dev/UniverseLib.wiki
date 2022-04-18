@@ -123,6 +123,30 @@ public class MyCellHandler : ICellPoolDataSource<MyCell>
     // Implement interface members...
 }
 ```
+
+### TransformTree
+
+The [`TransformTree`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/Widgets/TransformTree/TransformTree.cs) class is used to create a Transform hierarchy panel, similar to the scene hierarchy in the Unity Editor.
+
+It requires that you first set up a `ScrollPool<TransformCell>` and pass that to the constructor.
+
+```cs
+transformScrollPool = UIFactory.CreateScrollPool<TransformCell>(parent, "TransformTree", out GameObject transformObj,
+    out GameObject transformContent, new Color(0.11f, 0.11f, 0.11f));
+
+TransformTree = new TransformTree(transformScrollPool, GetTransformEntries, OnTransformCellClicked);
+
+IEnumerable<GameObject> GetTransformEntries()
+{
+  // ...
+}
+
+void OnTransformCellClicked(GameObject obj)
+{
+  // ...
+}
+```
+
 ### AutoSliderScrollbar
 
 [`AutoSliderScrollbar`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/Widgets/AutoSliderScrollbar.cs) is a simple helper class for a more robust `Scrollbar`. It takes a Slider-Scrollbar created with `UIFactory.CreateSliderScrollbar` and automates the functionality behind it.
