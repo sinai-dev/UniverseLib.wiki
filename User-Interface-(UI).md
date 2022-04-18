@@ -130,6 +130,8 @@ The [`TransformTree`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/
 
 It requires that you first set up a `ScrollPool<TransformCell>` and pass that to the constructor.
 
+**Importantly**, you must call `TransformTree.RefreshData` whenever you want to update the tree, it will not update automatically. It is recommended to not call RefreshData more than once per second, as it can be a somewhat expensive method if there are a lot of Transforms being displayed.
+
 ```cs
 transformScrollPool = UIFactory.CreateScrollPool<TransformCell>(parent, "TransformTree", out GameObject transformObj,
     out GameObject transformContent, new Color(0.11f, 0.11f, 0.11f));
@@ -146,8 +148,6 @@ void OnTransformCellClicked(GameObject obj)
   // ...
 }
 ```
-
-You must call `TransformTree.RefreshData` whenever you want to update the tree, it will not update automatically.
 
 ### AutoSliderScrollbar
 
