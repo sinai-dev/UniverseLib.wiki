@@ -147,6 +147,8 @@ void OnTransformCellClicked(GameObject obj)
 }
 ```
 
+You must call `TransformTree.RefreshData` whenever you want to update the tree, it will not update automatically.
+
 ### AutoSliderScrollbar
 
 [`AutoSliderScrollbar`](https://github.com/sinai-dev/UniverseLib/blob/main/src/UI/Widgets/AutoSliderScrollbar.cs) is a simple helper class for a more robust `Scrollbar`. It takes a Slider-Scrollbar created with `UIFactory.CreateSliderScrollbar` and automates the functionality behind it.
