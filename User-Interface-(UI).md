@@ -68,7 +68,17 @@ UIBase myUIBase = UniversalUI.RegisterUI("me.mymod", MyUpdateMethod);
 MyPanel myPanel = new(myUIBase);
 ```
 
-Note: The `PanelBase` class was designed with the assumption that you will create a separate class for each panel instance, and not reuse the same class for multiple panels. However there is nothing stopping you from doing so if you want to implement it that way, it should work fine.
+* Note: The `PanelBase` class was designed with the assumption that you will create a separate class for each panel instance, and not reuse the same class for multiple panels. However there is nothing stopping you from doing so if you want to implement it that way, it should work fine.
+
+### Manually resizing panel
+
+You can manually resize your PanelBase by using the `Rect` property - a reference to the panel's base `RectTransform`.
+
+If you manually change your panel size you should also call `myPanel.Dragger.OnEndResize();` to ensure the resize triggers update, and listeners to the `onFinishedResize` event are notified.
+
+* Set `Rect.anchorMin` and `Rect.anchorMax` to set a percentage value from 0.0f to 1.0f
+* Use `Rect.SetSizeWithCurrentAnchors` to set a pixel value for the horizontal or vertical axis.
+* Remember to call `myPanel.Dragger.OnEndResize()` afterwards regardless of which method you use.
 
 ## UIFactory
 
