@@ -1,9 +1,10 @@
 ## Using the NuGet package
 To use UniverseLib, add the NuGet Package(s) to your project.
 
-UniverseLib has two NuGet packages: 
+UniverseLib has three NuGet packages: 
 * [UniverseLib.Mono](https://www.nuget.org/packages/UniverseLib.Mono) for Mono builds
-* [UniverseLib.IL2CPP](https://www.nuget.org/packages/UniverseLib.IL2CPP) for IL2CPP builds
+* [UniverseLib.IL2CPP.Unhollower](https://www.nuget.org/packages/UniverseLib.IL2CPP.Unhollower) for IL2CPP builds, for use with `Il2CppAssemblyUnhollower`
+* [UniverseLib.IL2CPP.Interop](https://www.nuget.org/packages/UniverseLib.IL2CPP.Interop) for IL2CPP builds, for use with `Il2CppInterop`
 
 If your mod only targets either IL2CPP or Mono (but not both), simply add a reference to the relevant NuGet package, the rest of this article is not applicable to you.
 
