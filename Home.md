@@ -15,9 +15,9 @@ If you are building a mod which targets both Mono and IL2CPP, you will need sepa
 ### dotnet SDK projects (recommended)
 For dotnet SDK-style projects, simply put each `PackageReference` in conditional `ItemGroup`s. This example is assuming your build configurations are called `IL2CPP` and `Mono`, change that as needed.
 ```xml
-<!-- IL2CPP NuGet -->
+<!-- IL2CPP Unhollower NuGet -->
 <ItemGroup Condition="'$(Configuration)'=='IL2CPP'">
-    <PackageReference Include="UniverseLib.IL2CPP" Version="1.*" />
+    <PackageReference Include="UniverseLib.IL2CPP.Unhollower" Version="1.*" />
 </ItemGroup>
 <!-- Mono NuGet -->
 <ItemGroup Condition="'$(Configuration)'=='Mono'">
@@ -37,7 +37,7 @@ You will need to manually manage the assembly references in your `csproj` file, 
 <?xml version="1.0" encoding="utf-8"?>
 <packages>
   <package id="UniverseLib.Mono" version="X.X.X" targetFramework="net35" />
-  <package id="UniverseLib.IL2CPP" version="X.X.X" targetFramework="net472" />
+  <package id="UniverseLib.IL2CPP.Unhollower" version="X.X.X" targetFramework="net472" />
 </packages>
 ```
 
@@ -45,8 +45,8 @@ You will need to manually manage the assembly references in your `csproj` file, 
 ```xml
 <!-- IL2CPP References -->
 <ItemGroup Condition="'$(Configuration)'=='IL2CPP'">
-    <Reference Include="UniverseLib.IL2CPP">
-        <HintPath>packages\UniverseLib.IL2CPP.X.X.X\lib\net472\UniverseLib.IL2CPP.dll</HintPath>
+    <Reference Include="UniverseLib.IL2CPP.Unhlolloer">
+        <HintPath>packages\UniverseLib.IL2CPP.Unhollower.X.X.X\lib\net472\UniverseLib.IL2CPP.Unhollower.dll</HintPath>
         <Private>True</Private>
     </Reference>
 </ItemGroup>
