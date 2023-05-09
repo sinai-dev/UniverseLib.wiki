@@ -2,8 +2,8 @@
 To use UniverseLib, add the NuGet Package(s) to your project.
 
 UniverseLib has two NuGet packages: 
-* [UniverseLib.Mono](https://www.nuget.org/packages/rainbowblood.UniverseLib.Mono) for Mono builds
-* [UniverseLib.IL2CPP](https://www.nuget.org/packages/rainbowblood.UniverseLib.IL2CPP) for IL2CPP builds
+* [rainbowblood.UniverseLib.Mono](https://www.nuget.org/packages/rainbowblood.UniverseLib.Mono) for Mono builds
+* [rainbowblood.UniverseLib.IL2CPP](https://www.nuget.org/packages/rainbowblood.UniverseLib.IL2CPP) for IL2CPP builds
 
 If your mod only targets either IL2CPP or Mono (but not both), simply add a reference to the relevant NuGet package, the rest of this article is not applicable to you.
 
