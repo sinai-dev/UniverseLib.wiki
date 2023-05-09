@@ -16,10 +16,10 @@ For dotnet SDK-style projects, simply put each `PackageReference` in conditional
 ```xml
 <!-- IL2CPP NuGet -->
 <ItemGroup Condition="'$(Configuration)'=='IL2CPP'">
-    <PackageReference Include="rainbowblood.UniverseLib.IL2CPP" Version="1.*" />
+    <PackageReference Include="rainbowblood.UniverseLib.IL2CPP" Version="2.*" />
 </ItemGroup>
 <!-- Mono NuGet -->
 <ItemGroup Condition="'$(Configuration)'=='Mono'">
-    <PackageReference Include="rainbowblood.UniverseLib.Mono" Version="1.*" />
+    <PackageReference Include="rainbowblood.UniverseLib.Mono" Version="2.*" />
 </ItemGroup>
 ```
